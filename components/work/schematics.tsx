@@ -5,14 +5,14 @@ interface SchematicProps {
   children: ReactNode;
 }
 
-/** Shared canvas for covers drawn from an idea in the project, not from its interface. */
+/** Shared canvas for project diagrams. They show confirmed facts, never an interface. */
 function Schematic({ title, children }: SchematicProps) {
   return (
     <svg
       viewBox="0 0 800 500"
       role="img"
       aria-label={title}
-      className="size-full fill-none stroke-ink font-sans text-[30px] @min-[34rem]:text-[21px] [&_text]:fill-ink [&_text]:stroke-none"
+      className="size-full fill-none stroke-ink font-sans text-[29px] @min-[34rem]:text-[21px] [&_text]:fill-ink [&_text]:stroke-none"
     >
       {children}
     </svg>
@@ -27,110 +27,112 @@ const modules = [
   "Pharmacy",
   "Billing",
 ];
+const capabilities = [
+  { label: "AI documentation", y: 110 },
+  { label: "Voice notes", y: 203 },
+  { label: "Offline registration", y: 297 },
+  { label: "Access by role", y: 390 },
+];
+const PLATFORM_X = 400;
 
+/** Modules on one side, engineering work on the other, one platform between them. */
 export function PlatformModulesSchematic() {
   return (
-    <Schematic title="Diagram: six modules that belong to one platform: patient management, outpatient, dental, laboratory, pharmacy and billing.">
+    <Schematic title="Diagram of RivHeal. On one side, its modules: patient management, outpatient, dental, laboratory, pharmacy and billing. On the other, engineering work: AI documentation, voice notes, offline-first registration and role-based access. One platform joins them.">
       {modules.map((module, index) => {
         const y = 75 + index * 70;
         return (
           <g key={module}>
-            <text x={48} y={y + 7}>
+            <text x={290} y={y + 7} textAnchor="end">
               {module}
             </text>
-            <path d={`M370 ${y}H752`} strokeOpacity={0.3} />
+            <path d={`M318 ${y}H${PLATFORM_X}`} strokeOpacity={0.35} />
+            <circle cx={318} cy={y} r={7} className="fill-sunk" strokeWidth={2} />
           </g>
         );
       })}
-      <path
-        d="M752 75V425"
-        pathLength={1}
-        strokeDasharray={1}
-        className="trace stroke-accent"
-        strokeWidth={3}
-      />
-      {modules.map((module, index) => (
-        <circle
-          key={module}
-          cx={370}
-          cy={75 + index * 70}
-          r={8}
-          className="fill-sunk"
-          strokeWidth={2}
-        />
-      ))}
-    </Schematic>
-  );
-}
-
-const draftLines = [
-  { y: 125, width: 420 },
-  { y: 165, width: 385 },
-  { y: 205, width: 440 },
-  { y: 245, width: 300 },
-  { y: 325, width: 410 },
-  { y: 365, width: 365 },
-];
-
-export function WritingFeedbackSchematic() {
-  return (
-    <Schematic title="Diagram: a student's draft and feedback on it, side by side.">
-      <text x={48} y={78}>
-        Draft
-      </text>
-      <text x={560} y={78}>
-        Feedback
-      </text>
-      {draftLines.map((line) => (
-        <path key={line.y} d={`M48 ${line.y}h${line.width}`} strokeWidth={9} strokeOpacity={0.24} />
-      ))}
-      <path
-        d="M508 125V365M508 245H560"
-        pathLength={1}
-        strokeDasharray={1}
-        className="trace stroke-accent"
-        strokeWidth={3}
-      />
-      <path d="M560 125V285" strokeWidth={2} />
-      {[140, 175, 210, 245].map((y, index) => (
-        <path
-          key={y}
-          d={`M582 ${y}h${[160, 140, 165, 90][index]}`}
-          strokeWidth={5}
-          strokeOpacity={0.7}
-        />
-      ))}
-    </Schematic>
-  );
-}
-
-const paymentStates = [
-  { x: 120, y: 170, label: "Started", labelY: 130 },
-  { x: 400, y: 170, label: "Pending", labelY: 130 },
-  { x: 680, y: 170, label: "Confirmed", labelY: 130 },
-  { x: 260, y: 370, label: "Failed", labelY: 422 },
-  { x: 540, y: 370, label: "Stuck", labelY: 422 },
-];
-
-export function PaymentStatesSchematic() {
-  return (
-    <Schematic title="Illustration: states a payment can be in. It may be started, pending or confirmed, and it can also fail or get stuck.">
-      <path d="M260 370L400 170L540 370" strokeOpacity={0.3} />
-      <path
-        d="M120 170H680"
-        pathLength={1}
-        strokeDasharray={1}
-        className="trace stroke-accent"
-        strokeWidth={3}
-      />
-      {paymentStates.map((state) => (
-        <g key={state.label}>
-          <circle cx={state.x} cy={state.y} r={13} className="fill-sunk" strokeWidth={2} />
-          <text x={state.x} y={state.labelY} textAnchor="middle">
-            {state.label}
+      {capabilities.map(({ label, y }) => (
+        <g key={label}>
+          <path d={`M${PLATFORM_X} ${y}H500`} strokeOpacity={0.35} />
+          <rect x={493} y={y - 7} width={14} height={14} className="fill-ink" stroke="none" />
+          <text x={528} y={y + 7}>
+            {label}
           </text>
         </g>
       ))}
+      <path
+        d={`M${PLATFORM_X} 55V445`}
+        pathLength={1}
+        strokeDasharray={1}
+        className="trace stroke-accent"
+        strokeWidth={4}
+      />
+    </Schematic>
+  );
+}
+
+/** The aim of the exam work: the connection stops and the answer doesn't. */
+export function ExamContinuitySchematic() {
+  return (
+    <Schematic title="Diagram of the aim of Scoolj's exam work. A connection line breaks in the middle and returns. The line for the student's answer runs beneath it without a break.">
+      <rect x={330} y={95} width={170} height={310} className="fill-paper" stroke="none" />
+      <text x={48} y={128}>
+        Connection
+      </text>
+      <path d="M48 165H330M500 165H752" strokeWidth={3} />
+      <path d="M330 165H500" strokeWidth={2} strokeDasharray="4 10" strokeOpacity={0.5} />
+      <circle cx={330} cy={165} r={7} className="fill-sunk" strokeWidth={2} />
+      <circle cx={500} cy={165} r={7} className="fill-sunk" strokeWidth={2} />
+      <text x={415} y={225} textAnchor="middle">
+        Dropped
+      </text>
+      <text x={48} y={308}>
+        Exam answer
+      </text>
+      <path
+        d="M48 345H752"
+        pathLength={1}
+        strokeDasharray={1}
+        className="trace stroke-accent"
+        strokeWidth={4}
+      />
+      <circle cx={752} cy={345} r={8} className="fill-accent stroke-accent" />
+    </Schematic>
+  );
+}
+
+const connections = [
+  { label: "Paystack", y: 110 },
+  { label: "Wallet APIs", y: 250 },
+  { label: "WebSockets", y: 390 },
+];
+
+/** What the app is confirmed to connect to and hold. It shows no order of events. */
+export function PaymentConnectionsSchematic() {
+  return (
+    <Schematic title="Diagram of Monietab. The app, with state held in Zustand, connects to Paystack, to third-party wallet APIs, and to WebSockets for real-time updates.">
+      {connections.map(({ label, y }) => (
+        <g key={label}>
+          <path
+            d={`M270 250H400V${y}H545`}
+            pathLength={1}
+            strokeDasharray={1}
+            strokeWidth={label === "WebSockets" ? 4 : 1.5}
+            className={label === "WebSockets" ? "trace stroke-accent" : undefined}
+          />
+          <circle cx={545} cy={y} r={8} className="fill-sunk" strokeWidth={2} />
+          <text x={572} y={y + 7}>
+            {label}
+          </text>
+        </g>
+      ))}
+      <rect x={60} y={165} width={210} height={170} className="fill-paper" strokeWidth={2} />
+      <text x={165} y={235} textAnchor="middle" className="font-semibold">
+        Monietab
+      </text>
+      <text x={165} y={285} textAnchor="middle">
+        Zustand
+      </text>
     </Schematic>
   );
 }

@@ -46,6 +46,11 @@
     text-wrap: balance;
   }
 
+  .term {
+    font-family: var(--heading-family);
+    font-weight: var(--heading-weight);
+  }
+
   p {
     text-wrap: pretty;
   }
@@ -88,6 +93,19 @@
   transition: text-decoration-color var(--default-transition-duration);
 
   &:hover {
+    text-decoration-color: var(--color-accent);
+  }
+}
+
+/* A heading inside a linked block: its underline appears when the block is pointed at. */
+@utility block-link-title {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color var(--default-transition-duration);
+
+  .group:is(:hover, :focus-visible) & {
     text-decoration-color: var(--color-accent);
   }
 }

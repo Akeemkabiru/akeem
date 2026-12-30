@@ -6,7 +6,8 @@ import { imageSchema } from "./image";
 const coverSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("schematic"),
-    name: z.enum(["platform-modules", "writing-feedback", "payment-states"]),
+    name: z.enum(["platform-modules", "exam-continuity", "payment-connections"]),
+    caption: z.string(),
   }),
   imageSchema.extend({ kind: z.literal("image") }),
 ]);

@@ -11,7 +11,12 @@ export const metadata = {
     "Resilient exam-answer workflows",
     "Credential verification",
   ],
-  cover: { kind: "schematic", name: "writing-feedback" },
+  cover: {
+    kind: "schematic",
+    name: "exam-continuity",
+    caption:
+      "The aim of the exam work: when a student’s connection drops, their answer shouldn’t. It shows the goal, not how Scoolj achieves it.",
+  },
 };
 
 <AuthorNote>DRAFT. This page contains unverified content and isn’t approved for publication. See CONTENT_VERIFICATION.md.</AuthorNote>
@@ -22,8 +27,8 @@ Scoolj is an education technology platform. It covers AI-powered tutoring, AI wr
 
 <AuthorNote>Add your role, the dates and a public link if there is one.</AuthorNote>
 
-<AuthorNote>
-**S3. The problem and product context (unverified).** The examples aren’t documented student feedback.
+<AuthorNote title="S3. The problem and product context (unverified)">
+The examples aren’t documented student feedback.
 
 Help tends to be scarce exactly when students need it: late in the evening, partway through a problem, the week before a deadline. Written feedback is scarcer still, because it takes a person real time to give.
 
@@ -36,30 +41,35 @@ Exams change the mood completely. The same student, on the same platform, now ha
 
 ## The work
 
-Engineering work on Scoolj includes:
+<AreaGrid
+  areas={[
+    { name: "AI tutoring", detail: "Bringing AI into a tutor for students." },
+    { name: "AI writing feedback", detail: "Feedback on students’ written work." },
+    { name: "Exam answers", detail: "Making answers more resilient when connectivity drops." },
+    { name: "Credential verification", detail: "Letting someone check that a credential is genuine." },
+    { name: "Reliable experiences", detail: "Making the parts students depend on more dependable." },
+    { name: "Security", detail: "Improvements to the security of the platform." },
+  ]}
+/>
 
-- Integrating AI into tutoring and writing feedback
-- Building reliable experiences around it for students
-- Credential verification
-- Exam-answer workflows that survive interruptions
-- Security improvements
-
-This describes work on the product by the wider team. It isn’t a list of features I built alone.
+This is the engineering work on the product, shared across the wider team. It isn’t a list of features I built alone.
 
 <AuthorNote>S1: confirm which of these you built, which you contributed to and which the team delivered.</AuthorNote>
 
-## Technical challenges
+## Why it’s difficult
 
-**Exam answers and unreliable networks.** The work included making exam answers more resilient when connectivity drops.
+Keeping exam answers safe through a dropped connection was part of the work. The points below are general to software of this kind, and aren’t findings from Scoolj’s students.
 
-These two are general considerations for software of this kind. They aren’t findings from Scoolj.
+<TermList
+  items={[
+    { term: "Exams on unreliable networks", detail: "An exam has a clock and a connection may not last as long as it does. The two have to be designed for together." },
+    { term: "Uneven model responses", detail: "AI responses can be slow, can fail and can be wrong. An interface has to allow for all three." },
+    { term: "Believable verification", detail: "Checking a credential should be easy for the person checking and difficult to deceive." },
+  ]}
+/>
 
-**Uneven model responses.** AI responses can be slow, can fail and can be wrong, and an interface has to allow for all three.
+<AuthorNote title="S3. Earlier wording (unverified)">
 
-**Checking credentials.** Verification should be easy for the person checking and difficult to deceive.
-
-<AuthorNote>
-**S3. Earlier wording (unverified).**
 
 **Model responses are slow and uneven.** They take time, sometimes fail, and aren’t always good. The interface has to stay calm and usable through all three.
 
@@ -68,8 +78,8 @@ These two are general considerations for software of this kind. They aren’t fi
 **Verification has to be believable.** Checking a credential should be simple for an honest visitor and hard to fool for anyone else.
 </AuthorNote>
 
-<AuthorNote>
-**S4. Engineering decisions (unverified).** Confirm passage-level feedback, answer submission and exam status indicators.
+<AuthorNote title="S4. Engineering decisions (unverified)">
+Confirm passage-level feedback, answer submission and exam status indicators.
 
 **Feedback sits beside the writing.** Comments that point at a passage leave the student in charge of the revision. A rewritten essay would take the work away from them.
 
@@ -78,8 +88,8 @@ These two are general considerations for software of this kind. They aren’t fi
 **Say what state things are in.** “Saved”, “sending” and “submitted” mean different things to someone in an exam, so the interface shouldn’t blur them.
 </AuthorNote>
 
-<AuthorNote>
-**S5. Implementation approach (unverified).** Confirm how answers are kept. No autosave or local storage claim may be published yet.
+<AuthorNote title="S5. Implementation approach (unverified)">
+Confirm how answers are kept. No autosave or local storage claim may be published yet.
 
 <StepFlow
   caption="How a resilient answer travels in general. This illustrates the pattern and leaves out Scoolj’s internal design."
@@ -93,16 +103,12 @@ These two are general considerations for software of this kind. They aren’t fi
 />
 </AuthorNote>
 
-<AuthorNote>
-**S7. Credential verification (verify before publishing).** You described it as supporting verification by ID, QR code or PDF, without the document leaving the user’s device.
+<AuthorNote title="S7. Credential verification (verify before publishing)">
+You described it as supporting verification by ID, QR code or PDF, without the document leaving the user’s device.
 </AuthorNote>
 
-## Scope of the work
+<AuthorNote title="S2, S6. Outcome (unverified)">
 
-The work covered AI tutoring, writing feedback, exam-answer reliability, credential verification and security.
-
-<AuthorNote>
-**S2, S6. Outcome (unverified).**
 
 The AI tutor was adopted by more than 500 university students. Around it, exam answers became recoverable, credentials became verifiable, and the platform’s security was strengthened.
 

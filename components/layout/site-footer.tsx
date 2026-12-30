@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { ExternalLink } from "@/components/ui/external-link";
-import { navigation, site, socialLinks } from "@/content/site";
+import { site, socialLinks } from "@/content/site";
+import { getNavigation } from "@/lib/navigation";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const navigation = await getNavigation();
+
   return (
     <footer className="mt-section border-t border-rule">
       <div className="wrap grid gap-10 py-12 text-small md:grid-cols-12 md:py-16">

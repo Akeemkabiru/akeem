@@ -12,7 +12,12 @@ export const metadata = {
     "Handling failed and stuck transactions",
   ],
   stack: ["Zustand", "WebSockets", "Paystack", "Third-party wallet APIs"],
-  cover: { kind: "schematic", name: "payment-states" },
+  cover: {
+    kind: "schematic",
+    name: "payment-connections",
+    caption:
+      "What the app connects to, and where it holds state. It shows the parts involved, not the order of a payment.",
+  },
 };
 
 <AuthorNote>DRAFT. This page contains unverified content and isn’t approved for publication. See CONTENT_VERIFICATION.md.</AuthorNote>
@@ -23,8 +28,8 @@ Monietab is a fintech application. The product covers payment workflows, Paystac
 
 <AuthorNote>Add your role, the dates and a public link if there is one.</AuthorNote>
 
-<AuthorNote>
-**M3. The problem and product context (unverified).** Confirm whether it is web, mobile or both.
+<AuthorNote title="M3. The problem and product context (unverified)">
+Confirm whether it is web, mobile or both.
 
 A payment feels like one action, but several systems have to agree before it’s finished: the app, the payment provider and often a wallet service as well. They answer at different speeds, and now and then one doesn’t answer at all.
 
@@ -35,28 +40,34 @@ People judge a financial product by its bad moments. A clear “this didn’t go
 
 ## The work
 
-Engineering work on Monietab includes:
+<AreaGrid
+  areas={[
+    { name: "Paystack integration", detail: "Payment workflows through Paystack." },
+    { name: "Wallet integrations", detail: "Connecting to third-party wallet APIs." },
+    { name: "Real-time updates", detail: "Transaction updates delivered over WebSockets." },
+    { name: "Payment state", detail: "State managed on the client with Zustand." },
+    { name: "Failed and stuck transactions", detail: "Handling payments that fail, and payments that stop without an answer." },
+  ]}
+/>
 
-- Paystack integration
-- Third-party wallet API integration
-- Real-time updates using WebSockets
-- State management with Zustand
-- Handling failed and stuck transactions
-
-This describes work on the product. It isn’t a claim that I built every part alone.
+This is the engineering work on the product. It isn’t a claim that I built every part alone.
 
 <AuthorNote>M1: confirm which of these you owned, and which you shared.</AuthorNote>
 
-## Technical challenges
+## Why it’s difficult
 
-Payment reliability was part of the work, including failed and stuck transactions. These are general considerations for payment software, not a description of how Monietab behaves.
+Payment reliability was part of the work, including failed and stuck transactions. The points below are general to payment software, and don’t describe how Monietab behaves.
 
-**Several systems, one payment.** An app, a payment provider and a wallet service can each hold part of the picture, and they may not agree straight away.
+<TermList
+  items={[
+    { term: "Several systems, one payment", detail: "An app, a payment provider and a wallet service can each hold part of the picture, and they may not agree straight away." },
+    { term: "Unresolved isn’t failed", detail: "A payment without a final answer may still go through, so it needs different handling from one that has failed." },
+    { term: "Live updates can be missed", detail: "A real-time message only helps if the device was connected to receive it." },
+  ]}
+/>
 
-**Unresolved isn’t the same as failed.** A payment without a final answer may still go through, so it needs different handling from one that has failed.
+<AuthorNote title="M3. Earlier wording (unverified)">
 
-<AuthorNote>
-**M3. Earlier wording (unverified).**
 
 **The truth lives somewhere else.** The app shows a transaction that other systems control. What’s on screen is always a report, and it can be out of date.
 
@@ -65,8 +76,8 @@ Payment reliability was part of the work, including failed and stuck transaction
 **Stuck isn’t the same as failed.** A failed payment is over. A stuck one might still succeed, so inviting someone to pay again could charge them twice.
 </AuthorNote>
 
-<AuthorNote>
-**M4. Engineering decisions (unverified).** WebSockets and Zustand are confirmed. How they worked together isn’t.
+<AuthorNote title="M4. Engineering decisions (unverified)">
+WebSockets and Zustand are confirmed. How they worked together isn’t.
 
 **Payments are modelled as named states.** A handful of loading and error flags can describe combinations that make no sense. One explicit state for each transaction can’t.
 
@@ -75,8 +86,8 @@ Payment reliability was part of the work, including failed and stuck transaction
 **Unresolved is a state people can see.** A stuck transaction is shown as what it is, with an explanation and a next step.
 </AuthorNote>
 
-<AuthorNote>
-**M5. Payment states (unverified).** Don’t publish any guarantee about duplicate payments or automatic resolution.
+<AuthorNote title="M5. Payment states (unverified)">
+Don’t publish any guarantee about duplicate payments or automatic resolution.
 
 <StateTable
   caption="A simplified view of the states a payment can be in. It illustrates the approach and isn’t Monietab’s full model."
@@ -90,12 +101,8 @@ Payment reliability was part of the work, including failed and stuck transaction
 />
 </AuthorNote>
 
-## Scope of the work
+<AuthorNote title="G4, M6. Outcome (unverified)">
 
-The work covered real-time payment updates, Paystack and wallet integrations, and failed and stuck transactions.
-
-<AuthorNote>
-**G4, M6. Outcome (unverified).**
 
 Monietab’s payments update as they happen, across Paystack and external wallets, and failed or stuck transactions are handled as part of the product instead of as exceptions to it.
 </AuthorNote>

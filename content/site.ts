@@ -5,6 +5,9 @@ export interface NavItem {
   href: `/${string}`;
 }
 
+/** Sections that only join the navigation once they have something to show. */
+export type OptionalSection = "/products" | "/writing";
+
 export interface SocialLink {
   label: string;
   handle: string;

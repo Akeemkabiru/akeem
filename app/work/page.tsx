@@ -1,14 +1,17 @@
-import Link from "next/link";
+import { ArrowLink } from "@/components/ui/arrow-link";
 import { Page } from "@/components/ui/page";
 import { PageHeader } from "@/components/ui/page-header";
-import { ProjectCover } from "@/components/work/project-cover";
+import { Section } from "@/components/ui/section";
+import { TermList } from "@/components/ui/term-list";
+import { ProjectChapter } from "@/components/work/project-chapter";
+import { WorkFields } from "@/components/work/work-fields";
+import { profile } from "@/content/profile";
 import { work } from "@/lib/content/work";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Software engineering",
-  description:
-    "Akeem Kabiru’s software engineering work across healthcare, education and fintech.",
+  description: "Akeem Kabiru’s software engineering work across healthcare, education and fintech.",
   path: "/work",
 });
 
@@ -19,45 +22,34 @@ export default async function WorkPage() {
     <Page>
       <PageHeader title="Software engineering">
         <p>
-          Case studies from healthcare, education and fintech: what each product covers and the
-          engineering work around it.
+          Work across healthcare, education and fintech, and what makes software in each of them
+          difficult to get right.
         </p>
       </PageHeader>
-      {projects.length === 0 && (
-        <p className="wrap text-muted">No case studies are published yet.</p>
+
+      {projects.length > 0 ? (
+        <div className="wrap space-y-24 md:space-y-36">
+          {projects.map((project) => (
+            <ProjectChapter key={project.slug} project={project} />
+          ))}
+        </div>
+      ) : (
+        <div className="wrap">
+          <WorkFields headingLevel="h2" />
+          <p className="mt-14 max-w-prose text-muted">
+            Case studies are in preparation. Each will be published once its details are confirmed
+            and can be shared.
+          </p>
+        </div>
       )}
-      <ul className="wrap">
-        {projects.map((project) => {
-          const { title, sector, summary, focus } = project.metadata;
-          return (
-            <li key={project.slug} className="border-t border-ink">
-              <Link
-                href={`/work/${project.slug}`}
-                prefetch
-                className="group grid gap-x-8 gap-y-6 py-8 md:grid-cols-12 md:py-10"
-              >
-                <div className="md:col-span-4">
-                  <ProjectCover project={project} sizes="(min-width: 52rem) 30vw, 100vw" />
-                </div>
-                <div className="md:col-span-5">
-                  <h2 className="text-title underline decoration-transparent decoration-2 underline-offset-6 transition-colors group-hover:decoration-accent">
-                    {title}
-                  </h2>
-                  <p className="mt-1 text-small text-muted">{sector}</p>
-                  <p className="mt-4 max-w-narrow">{summary}</p>
-                </div>
-                <ul className="text-small text-muted md:col-span-3 md:pt-2">
-                  {focus.map((item) => (
-                    <li key={item} className="py-1">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+
+      <Section id="experience" title="What I work with">
+        <TermList items={profile.experience} />
+        <p className="mt-4 text-small text-muted">My depth varies between these.</p>
+        <div className="mt-6">
+          <ArrowLink href="/contact">Talk to me about a project</ArrowLink>
+        </div>
+      </Section>
     </Page>
   );
 }

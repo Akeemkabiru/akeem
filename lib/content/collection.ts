@@ -7,8 +7,9 @@ import type { z } from "zod";
 
 const WORDS_PER_MINUTE = 220;
 
-/** Drafts can be read while developing and are left out of production entirely. */
-const SHOW_DRAFTS = process.env.NODE_ENV === "development";
+/** Drafts can be read while developing or in `npm run preview`, and are never in a normal build. */
+const SHOW_DRAFTS =
+  process.env.NODE_ENV === "development" || process.env.INCLUDE_DRAFTS === "1";
 
 /** Next.js needs at least one path per dynamic route; this one renders as not found. */
 const NOTHING_PUBLISHED = [{ slug: "none-published" }];

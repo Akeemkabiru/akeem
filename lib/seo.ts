@@ -22,6 +22,8 @@ interface PageMetadataOptions {
   description: string;
   path: `/${string}`;
   article?: { published?: string; updated?: string };
+  /** False keeps a page out of search results, for sections that are still empty. */
+  indexed?: boolean;
 }
 
 export function pageMetadata({
@@ -29,12 +31,14 @@ export function pageMetadata({
   description,
   path,
   article,
+  indexed = true,
 }: PageMetadataOptions): Metadata {
   const shared = { title, description, url: path, siteName: site.name, locale: "en_GB" };
   return {
     title,
     description,
     alternates: { canonical: path },
+    robots: indexed ? undefined : { index: false, follow: true },
     openGraph: article
       ? {
           ...shared,

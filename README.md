@@ -8,6 +8,7 @@ npm run dev        # http://localhost:3000
 npm run lint
 npm run typecheck
 npm run build
+npm run preview    # production build with drafts included, for review only
 ```
 
 Set `NEXT_PUBLIC_SITE_URL` (for example `https://example.com`) in production. Canonical links, the sitemap and share images depend on it. On Vercel it falls back to the project's production domain.
@@ -46,11 +47,13 @@ cover: { kind: "image", src: "/work/rivheal.png", alt: "…", width: 1600, heigh
 
 Inside a case study, use `<Screenshot src alt width height caption />`.
 
-**Drafts.** Add `draft: true` to an entry's `metadata` to keep it out of production. It still shows in `npm run dev`. To publish, remove the flag (articles also need a `published` date). Several entries are drafts until the questions in `CONTENT_VERIFICATION.md` are settled.
+**Drafts.** Add `draft: true` to an entry's `metadata` to keep it out of production. It still shows in `npm run dev` and `npm run preview`. To publish, remove the flag (articles also need a `published` date). Several entries are drafts until the questions in `CONTENT_VERIFICATION.md` are settled.
+
+**Navigation.** Products and Writing join the menus and sitemap once they have something published.
 
 **Missing facts.** Wrap them in `<AuthorNote>`. Notes show in `npm run dev` and never in production. Search `content/` and `app/` for `AuthorNote` to see what's outstanding.
 
-**MDX components.** `Figure`, `Screenshot`, `StepFlow`, `StateTable`, `PotentialExplorer` and `AuthorNote` work without an import. Maths is written in LaTeX between `$` signs.
+**MDX components.** `AreaGrid`, `TermList`, `Figure`, `Screenshot`, `StepFlow`, `StateTable`, `PotentialExplorer` and `AuthorNote` work without an import. Maths is written in LaTeX between `$` signs.
 
 ## Scientific visualisations
 

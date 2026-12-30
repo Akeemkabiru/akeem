@@ -10,7 +10,7 @@ export function ExperimentList({ experiments }: { experiments: ExperimentEntry[]
       {experiments.map(({ slug, metadata }) => (
         <li key={slug} className="border-b border-rule">
           <Link href={`/science/experiments/${slug}`} prefetch className="group block py-6">
-            <h3 className="text-subtitle underline decoration-transparent decoration-1 underline-offset-4 transition-colors group-hover:decoration-accent">
+            <h3 className="text-subtitle block-link-title">
               {metadata.title}
             </h3>
             <p className="mt-2 max-w-prose font-serif">{metadata.question}</p>

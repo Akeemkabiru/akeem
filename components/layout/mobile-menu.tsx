@@ -1,13 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import { navigation, site } from "@/content/site";
+import { type NavItem, site } from "@/content/site";
 import { NavLink } from "./nav-link";
 
 const MENU_ID = "site-menu";
 
 /** Built on the native popover, which supplies Escape, focus return and the top layer. */
-export function MobileMenu() {
+export function MobileMenu({ items }: { items: NavItem[] }) {
   const menu = useRef<HTMLDivElement>(null);
   const close = () => menu.current?.hidePopover();
 
@@ -40,7 +40,7 @@ export function MobileMenu() {
           </div>
           <nav aria-label="Main" className="mt-8">
             <ul>
-              {navigation.map((item) => (
+              {items.map((item) => (
                 <li key={item.href} className="border-b border-rule">
                   <NavLink
                     href={item.href}

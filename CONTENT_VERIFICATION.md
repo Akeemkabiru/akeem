@@ -29,9 +29,23 @@ Quotes show what the site said **at the time of the audit**. **Change made** say
 
 **Live wording to approve:** homepage and About text (P1, P3) and the contact invitation (P8).
 
+## Added since the audit, for you to approve
+
+The site was extended on 30 December 2026. This wording and these diagrams are Claude's, built from your answers.
+
+| Where | What it says | Please check |
+| --- | --- | --- |
+| About and homepage (`content/profile.ts`, `opening`) | "I studied biochemistry, and I work as a software engineer. Computational chemistry is where the two meet, and it's where I intend to go next." | Is this how you'd put it? |
+| About (`biography`) | "My degree covers how molecules behave in living things… I haven't done research in it yet." | Is this right about your degree, and about research? |
+| Homepage and Work, while no case study is public (`fields`) | One line each on what healthcare, education and fintech software involves. No project is named. | Do these reflect work you've done? |
+| Work (`app/work/page.tsx`) | "Case studies are in preparation. Each will be published once its details are confirmed and can be shared." | Are you happy to say this publicly? |
+| Science (`observations`) | Four short explanations of the particle simulation. | Can you explain each one if asked? |
+| Case studies, draft ("Why it's difficult") | General points about software of each kind, labelled as general. | Do you agree with them? |
+| Case studies, draft (diagrams) | RivHeal's modules and features, the aim of Scoolj's exam work, and what Monietab connects to. | Is anything missing or wrong? |
+
 ## How to publish an entry
 
-Remove `draft: true` from its `metadata`. Articles also need a `published` date. Delete or resolve its `AuthorNote` blocks first.
+Review it first with `npm run preview`, which includes drafts. Then remove `draft: true` from its `metadata`. Articles also need a `published` date. Delete or resolve its `AuthorNote` blocks first.
 
 ---
 
@@ -80,7 +94,7 @@ Remove `draft: true` from its `metadata`. Articles also need a `published` date.
 - **Question:** Is this fair once you've corrected the challenges in R3, S3 and M3?
 - **Answer:** Keep it factual. Do not imply every challenge was personally encountered.
 - **Status:** ANSWERED
-- **Change made:** Now reads: "Case studies from healthcare, education and fintech: what each product covers and the engineering work around it."
+- **Change made:** Now reads: "Work across healthcare, education and fintech, and what makes software in each of them difficult to get right."
 
 ---
 
@@ -564,7 +578,7 @@ File: `content/profile.ts` unless stated
 - **Question:** What are you working on now, and for whom?
 - **Answer:** Do not imply employment in all three sectors at once.
 - **Status:** ANSWERED
-- **Change made:** Now "Software engineering and product development."
+- **Change made:** The "Current focus" section is gone. The page says you work as a software engineer, and names no employer.
 
 ### P6. Plans
 - **Where:** `focus`, "2027" and "Long term"

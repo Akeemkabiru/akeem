@@ -34,7 +34,7 @@ export function ProjectFeature({ project, layout }: ProjectFeatureProps) {
           <ProjectCover project={project} sizes={styles.sizes} />
         </div>
         <div className={styles.text}>
-          <h3 className="text-title underline decoration-transparent decoration-2 underline-offset-6 transition-colors group-hover:decoration-accent">
+          <h3 className="text-title block-link-title">
             {title}
           </h3>
           <p className="mt-1 text-small text-muted">{sector}</p>

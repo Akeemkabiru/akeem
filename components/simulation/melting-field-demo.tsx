@@ -13,8 +13,8 @@ function describeHeat(heat: number): string {
   return "Part crystal, part fluid";
 }
 
-/** The homepage simulation with its controls. More heat moves the melting line back. */
-export function HeroField() {
+/** The particle simulation with its controls, filling its container. More heat moves the melting line back. */
+export function MeltingFieldDemo() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [heat, setHeat] = useState(INITIAL_HEAT);
   const reducedMotion = useReducedMotion();

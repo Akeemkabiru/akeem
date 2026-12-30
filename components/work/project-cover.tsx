@@ -2,17 +2,17 @@ import Image from "next/image";
 import { type ComponentType, ViewTransition } from "react";
 import type { WorkCover, WorkEntry } from "@/lib/content/work";
 import {
-  PaymentStatesSchematic,
+  ExamContinuitySchematic,
+  PaymentConnectionsSchematic,
   PlatformModulesSchematic,
-  WritingFeedbackSchematic,
 } from "./schematics";
 
 type SchematicName = Extract<WorkCover, { kind: "schematic" }>["name"];
 
 const schematics: Record<SchematicName, ComponentType> = {
   "platform-modules": PlatformModulesSchematic,
-  "writing-feedback": WritingFeedbackSchematic,
-  "payment-states": PaymentStatesSchematic,
+  "exam-continuity": ExamContinuitySchematic,
+  "payment-connections": PaymentConnectionsSchematic,
 };
 
 function CoverArt({ cover, sizes }: { cover: WorkCover; sizes: string }) {

@@ -22,7 +22,7 @@ export function ArticleList({ articles, headingLevel: Heading = "h2" }: ArticleL
             className="group grid gap-x-8 gap-y-3 py-8 md:grid-cols-9"
           >
             <div className="md:col-span-6">
-              <Heading className="text-title underline decoration-transparent decoration-1 underline-offset-6 transition-colors group-hover:decoration-accent">
+              <Heading className="text-title block-link-title">
                 {metadata.title}
               </Heading>
               <p className="mt-3 max-w-prose text-muted">{metadata.description}</p>

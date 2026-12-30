@@ -24,8 +24,8 @@ export function SciencePreview() {
         </div>
         <ul className="border-t border-ink md:col-span-6 md:col-start-7">
           {science.interests.map((interest) => (
-            <li key={interest.name} className="border-b border-rule py-3 font-serif text-subtitle">
-              {interest.name}
+            <li key={interest.term} className="border-b border-rule py-3 font-serif text-subtitle">
+              {interest.term}
             </li>
           ))}
         </ul>

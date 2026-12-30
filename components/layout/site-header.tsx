@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { navigation, site } from "@/content/site";
+import { site } from "@/content/site";
+import { getNavigation } from "@/lib/navigation";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
 import { ThemeToggle } from "./theme-toggle";
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const navigation = await getNavigation();
+
   return (
     <header className="header-rule sticky top-0 z-10 border-b border-rule bg-paper [view-transition-name:site-header]">
       <div className="wrap flex h-header items-center justify-between gap-6">
@@ -27,7 +30,7 @@ export function SiteHeader() {
             </ul>
           </nav>
           <ThemeToggle />
-          <MobileMenu />
+          <MobileMenu items={navigation} />
         </div>
       </div>
     </header>

@@ -32,22 +32,12 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   });
 }
 
-function Lines({ items }: { items: string[] }) {
-  return (
-    <ul>
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  );
-}
-
 export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   const project = await work.find(slug);
   if (!project) notFound();
 
-  const { title, summary, sector, focus, stack, status, website } = project.metadata;
+  const { title, summary, sector, stack, status, website, cover } = project.metadata;
   const projects = await work.all();
   const position = projects.findIndex((candidate) => candidate.slug === slug);
   const next = projects[(position + 1) % projects.length];
@@ -56,18 +46,24 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
     <Page>
       <article>
         <header className="wrap pt-6 md:pt-10">
-          <BackLink href="/work">Software engineering</BackLink>
+          <BackLink href={`/work#${slug}`}>Software engineering</BackLink>
           <div className="mt-6 grid gap-x-8 gap-y-5 pb-10 md:grid-cols-12 md:pb-14">
             <h1 className="text-display md:col-span-5">{title}</h1>
             <p className="max-w-prose text-lead text-muted md:col-span-7 md:pt-1.5">{summary}</p>
           </div>
-          <ProjectCover project={project} sizes="100vw" shape="banner" />
-          <div className="mt-8 mb-16 md:mb-24">
+          <figure>
+            <ProjectCover project={project} sizes="100vw" shape="banner" />
+            {cover.kind === "schematic" && (
+              <figcaption className="mt-4 max-w-prose text-small text-muted">
+                {cover.caption}
+              </figcaption>
+            )}
+          </figure>
+          <div className="mt-10 mb-16 md:mb-24">
             <FactList
               facts={[
                 { label: "Sector", value: sector },
                 { label: "Status", value: status && workStatusLabel[status] },
-                { label: "Focus", value: <Lines items={focus} /> },
                 { label: "Technology", value: stack.join(", ") },
                 {
                   label: "Website",
@@ -87,12 +83,18 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           <Link
             href={`/work/${next.slug}`}
             prefetch
-            className="group flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-t border-ink pt-6"
+            className="group grid items-end gap-x-8 gap-y-6 border-t-2 border-ink pt-6 md:grid-cols-12"
           >
-            <span className="text-small text-muted">Next case study</span>
-            <span className="text-title font-semibold underline decoration-transparent decoration-2 underline-offset-6 transition-colors group-hover:decoration-accent">
-              {next.metadata.title}
-            </span>
+            <div className="md:col-span-8">
+              <p className="text-small text-muted">Next case study</p>
+              <p className="block-link-title mt-1 text-display font-semibold">
+                {next.metadata.title}
+              </p>
+              <p className="mt-3 max-w-prose text-muted">{next.metadata.summary}</p>
+            </div>
+            <div className="md:col-span-4">
+              <ProjectCover project={next} sizes="(min-width: 52rem) 30vw, 100vw" />
+            </div>
           </Link>
         </nav>
       )}
