@@ -1,0 +1,68 @@
+/*
+ * Design tokens. Each colour holds its light and dark value together; which one
+ * applies follows `color-scheme`, set in base.css from the active theme.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-paper: light-dark(#f4f6f6, #0e1213);
+  --color-sunk: light-dark(#e8eced, #171d1f);
+  --color-ink: light-dark(#12181a, #e6ebeb);
+  --color-muted: light-dark(#4c575b, #9ba7aa);
+  --color-rule: light-dark(#cbd3d4, #2c3639);
+  /* The red chemists use for oxygen. Reserved for one thing at a time. */
+  --color-accent: light-dark(#c42a12, #ff6b4f);
+
+  --text-*: initial;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.55;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-subtitle: clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem);
+  --text-subtitle--line-height: 1.25;
+  --text-subtitle--letter-spacing: -0.015em;
+  --text-title: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.025em;
+  --text-display: clamp(2.375rem, 1.5rem + 2.7vw, 4.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+
+  --radius-*: initial;
+  --radius-small: 2px;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 52rem;
+  --breakpoint-lg: 68rem;
+  --breakpoint-xl: 88rem;
+
+  --container-*: initial;
+  --container-prose: 42rem;
+  --container-narrow: 30rem;
+  --container-site: 92rem;
+
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3.2vw, 3.5rem);
+  --spacing-section: clamp(5rem, 3.5rem + 6vw, 9rem);
+  --spacing-header: 4rem;
+
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --default-transition-duration: 180ms;
+  --default-transition-timing-function: var(--ease-settle);
+}
+
+@theme inline {
+  --font-*: initial;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-serif: var(--font-stix), "Times New Roman", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* Set by the voice of the surrounding section: see base.css. */
+  --font-heading: var(--heading-family);
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

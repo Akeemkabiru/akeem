@@ -1,0 +1,116 @@
+export const metadata = {
+  draft: true,
+  title: "Scoolj",
+  summary:
+    "An education technology platform with AI tutoring, AI writing feedback and credential verification.",
+  sector: "Education technology",
+  order: 2,
+  focus: [
+    "AI tutoring",
+    "AI writing feedback",
+    "Resilient exam-answer workflows",
+    "Credential verification",
+  ],
+  cover: { kind: "schematic", name: "writing-feedback" },
+};
+
+<AuthorNote>DRAFT. This page contains unverified content and isn’t approved for publication. See CONTENT_VERIFICATION.md.</AuthorNote>
+
+## Overview
+
+Scoolj is an education technology platform. It covers AI-powered tutoring, AI writing feedback, student learning experiences and credential verification.
+
+<AuthorNote>Add your role, the dates and a public link if there is one.</AuthorNote>
+
+<AuthorNote>
+**S3. The problem and product context (unverified).** The examples aren’t documented student feedback.
+
+Help tends to be scarce exactly when students need it: late in the evening, partway through a problem, the week before a deadline. Written feedback is scarcer still, because it takes a person real time to give.
+
+At the other end of a course there is a different problem. A certificate is only worth something if someone else can check that it’s genuine.
+
+A learning tool has an awkward job. The quickest way to satisfy a student is to hand over the answer, and that’s often the least useful thing to do. Tutoring and writing feedback have to help someone improve their own work.
+
+Exams change the mood completely. The same student, on the same platform, now has a clock running and no patience for a spinner. What’s charming in a tutor is unacceptable in an exam.
+</AuthorNote>
+
+## The work
+
+Engineering work on Scoolj includes:
+
+- Integrating AI into tutoring and writing feedback
+- Building reliable experiences around it for students
+- Credential verification
+- Exam-answer workflows that survive interruptions
+- Security improvements
+
+This describes work on the product by the wider team. It isn’t a list of features I built alone.
+
+<AuthorNote>S1: confirm which of these you built, which you contributed to and which the team delivered.</AuthorNote>
+
+## Technical challenges
+
+**Exam answers and unreliable networks.** The work included making exam answers more resilient when connectivity drops.
+
+These two are general considerations for software of this kind. They aren’t findings from Scoolj.
+
+**Uneven model responses.** AI responses can be slow, can fail and can be wrong, and an interface has to allow for all three.
+
+**Checking credentials.** Verification should be easy for the person checking and difficult to deceive.
+
+<AuthorNote>
+**S3. Earlier wording (unverified).**
+
+**Model responses are slow and uneven.** They take time, sometimes fail, and aren’t always good. The interface has to stay calm and usable through all three.
+
+**An exam answer can’t be lost.** Tabs close, batteries die and connections drop. None of those should cost a student their work.
+
+**Verification has to be believable.** Checking a credential should be simple for an honest visitor and hard to fool for anyone else.
+</AuthorNote>
+
+<AuthorNote>
+**S4. Engineering decisions (unverified).** Confirm passage-level feedback, answer submission and exam status indicators.
+
+**Feedback sits beside the writing.** Comments that point at a passage leave the student in charge of the revision. A rewritten essay would take the work away from them.
+
+**Save first, submit second.** Keeping an answer and handing it in are separate events. Treating them separately means a failed submission is something to retry, not a loss.
+
+**Say what state things are in.** “Saved”, “sending” and “submitted” mean different things to someone in an exam, so the interface shouldn’t blur them.
+</AuthorNote>
+
+<AuthorNote>
+**S5. Implementation approach (unverified).** Confirm how answers are kept. No autosave or local storage claim may be published yet.
+
+<StepFlow
+  caption="How a resilient answer travels in general. This illustrates the pattern and leaves out Scoolj’s internal design."
+  steps={[
+    { title: "Write", detail: "The student types their answer." },
+    { title: "Save", detail: "Changes are kept as they’re made." },
+    { title: "Interrupted", detail: "The connection drops. The saved answer is still there.", highlight: true },
+    { title: "Resume", detail: "Work continues from the last saved point." },
+    { title: "Submit", detail: "The answer is sent, and receipt is confirmed." },
+  ]}
+/>
+</AuthorNote>
+
+<AuthorNote>
+**S7. Credential verification (verify before publishing).** You described it as supporting verification by ID, QR code or PDF, without the document leaving the user’s device.
+</AuthorNote>
+
+## Scope of the work
+
+The work covered AI tutoring, writing feedback, exam-answer reliability, credential verification and security.
+
+<AuthorNote>
+**S2, S6. Outcome (unverified).**
+
+The AI tutor was adopted by more than 500 university students. Around it, exam answers became recoverable, credentials became verifiable, and the platform’s security was strengthened.
+
+You’ve said the 500 were UNILAG students. Confirm how the number was measured, and that you may publish it and name the university. “Adopted” shouldn’t be read as regular use.
+
+You also mentioned resolving 22 security vulnerabilities. Confirm the number, your part in it, whether the fixes were deployed, and that you may publish it.
+</AuthorNote>
+
+<AuthorNote>Add anything else you can support, such as retention, usage or student feedback.</AuthorNote>
+
+<AuthorNote>List the technology stack in this file’s metadata as `stack`. It isn’t shown until you do.</AuthorNote>

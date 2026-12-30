@@ -1,0 +1,85 @@
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes header-rule {
+  from {
+    border-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 700ms var(--ease-settle) backwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  /* Retraces a schematic's one accent path when its project is pointed at. */
+  .group:is(:hover, :focus-visible, :focus-within) .trace {
+    animation: draw 1400ms var(--ease-settle);
+  }
+}
+
+/* The header's rule only appears once there is content beneath it. */
+@supports (animation-timeline: scroll()) {
+  .header-rule {
+    animation: header-rule linear both;
+    animation-timeline: scroll();
+    animation-range: 0 4rem;
+  }
+}
+
+/* Page transitions. The header holds still so the reader keeps their bearings. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 10;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(.page) {
+  animation: appear 120ms ease-in reverse both;
+}
+
+::view-transition-new(.page) {
+  animation: appear 260ms ease-out 80ms both;
+}
+
+::view-transition-group(.cover) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-settle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

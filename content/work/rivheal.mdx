@@ -1,0 +1,98 @@
+export const metadata = {
+  draft: true,
+  title: "RivHeal",
+  summary:
+    "A healthcare management platform covering outpatient, dental, pharmacy, laboratory, billing and patient management workflows.",
+  sector: "Healthcare",
+  order: 1,
+  focus: [
+    "AI-powered clinical documentation",
+    "Voice documentation intended for English and Nigerian languages",
+    "Offline-first patient registration",
+    "Role-based access control",
+  ],
+  cover: { kind: "schematic", name: "platform-modules" },
+};
+
+<AuthorNote>DRAFT. This page contains unverified content and isn’t approved for publication. See CONTENT_VERIFICATION.md.</AuthorNote>
+
+## Overview
+
+RivHeal is a healthcare management platform. Its modules cover outpatient workflows, dental clinic operations, pharmacy, laboratory, billing and patient management.
+
+<AuthorNote>
+G1, G2, G4: confirm permission to name the project, your role and dates, and its current status.
+
+Unverified, moved here from the overview: “The value of having them together is that a patient’s visit stays in one piece as it moves between the people responsible for it.”
+</AuthorNote>
+
+<AuthorNote>
+**R3. The problem and product context (unverified).**
+
+One visit can involve a receptionist, a clinician, a laboratory, a pharmacist and a cashier. When each keeps a separate record, the patient ends up carrying information between them, and staff type the same details again and again.
+
+Documentation adds to it. Notes have to be written, but time spent typing is time not spent looking at the patient.
+
+Software for a clinic is used in the middle of other work. People are standing up, interrupted, sharing devices and dealing with someone who may be unwell. The connection can drop at any point in the day, and patients keep arriving when it does.
+
+Language matters too. Clinicians and patients in Nigeria don’t all work in English all the time, so a documentation tool that only understands English leaves out part of the conversation.
+</AuthorNote>
+
+## The work
+
+Product and engineering work on RivHeal includes:
+
+- AI-powered clinical documentation
+- Voice-based documentation, intended to support English and Nigerian languages
+- Offline-first patient registration
+- Role-based access control
+- Improvements to existing clinical workflows
+- Predictive insights for appointment no-shows
+
+This describes work on the product by the wider team. It isn’t a list of features I built alone.
+
+<AuthorNote>R1, R2: confirm which of these you built, which you contributed to and which the team delivered. Name the languages and say whether they are in production.</AuthorNote>
+
+## Technical challenges
+
+These are general considerations for software of this kind. They aren’t findings from RivHeal.
+
+**Registration on an unreliable network.** If registration depends on a connection, losing it can hold up everything that follows.
+
+**AI output in a medical record.** A fluent but wrong sentence can do more harm than a blank field, so generated text needs to be easy to check and correct.
+
+**Different roles, different access.** People working on the same record often need to see different parts of it.
+
+<AuthorNote>
+**R4. Engineering decisions (unverified).** Don’t publish the clinician-approval claim unless the workflow really requires it.
+
+**Offline is the normal case.** An offline-first form treats the device as the first place a record lives and the network as something that catches up later. Staff follow one routine, whatever the connection is doing.
+
+**The model drafts and the clinician decides.** Voice and AI shorten the route to a note. They don’t sign it off.
+
+**A prediction is a prompt for a person.** A likely no-show is useful if it leads someone to call the patient. It shouldn’t quietly change that patient’s care.
+</AuthorNote>
+
+<AuthorNote>
+**R5. Implementation approach (unverified).** Confirm storage, queueing, syncing and sync status.
+
+<StepFlow
+  caption="The general offline-first pattern, applied to registering a patient. It illustrates the approach and leaves out RivHeal’s internal design."
+  steps={[
+    { title: "Register", detail: "Details are entered and checked on the device." },
+    { title: "Keep", detail: "The record is stored locally, so the visit can begin." },
+    { title: "Wait", detail: "It queues until the connection returns.", highlight: true },
+    { title: "Sync", detail: "The queue is sent and confirmed by the server." },
+  ]}
+/>
+
+What matters most in this pattern is telling people the truth about where their work is. Someone at a front desk needs to know at a glance whether a record is only on this device or safely on the server.
+</AuthorNote>
+
+<AuthorNote>
+**R6. Outcome (unverified).**
+
+The work gave RivHeal registration that carries on through a lost connection, clinical notes that can be spoken as well as typed, and access that follows each person’s role.
+</AuthorNote>
+
+<AuthorNote>R8: list the confirmed technology stack in this file’s metadata as `stack`. It isn’t shown until you do.</AuthorNote>

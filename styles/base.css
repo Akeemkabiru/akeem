@@ -1,0 +1,153 @@
+@layer base {
+  html {
+    color-scheme: light dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--spacing-header) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-schibsted), system-ui, sans-serif;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /*
+   * The site speaks in two voices: a grotesque for software that exists, and a
+   * journal serif for science being explored. Headings pick theirs up from here.
+   */
+  :root,
+  [data-voice="software"] {
+    --heading-family: var(--font-schibsted), system-ui, sans-serif;
+    --heading-weight: 600;
+  }
+
+  [data-voice="science"] {
+    --heading-family: var(--font-stix), "Times New Roman", serif;
+    --heading-weight: 400;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--heading-family);
+    font-weight: var(--heading-weight);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: var(--radius-small);
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* Inline link: underlined at rest, so it never depends on colour alone. */
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  transition: text-decoration-color var(--default-transition-duration);
+
+  &:hover {
+    text-decoration-color: var(--color-accent);
+  }
+}
+
+/* A single-value slider, drawn in ink with an accent thumb. */
+@utility slider {
+  appearance: none;
+  height: 2.75rem;
+  background: transparent;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &::-webkit-slider-runnable-track {
+    height: 1px;
+    background: var(--color-ink);
+  }
+
+  &::-moz-range-track {
+    height: 1px;
+    background: var(--color-ink);
+  }
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: calc(-0.5625rem + 0.5px);
+    border: 3px solid var(--color-paper);
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-ink);
+  }
+
+  &::-moz-range-thumb {
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 3px solid var(--color-paper);
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-ink);
+  }
+}
+
+/* Hold the page still behind the open mobile menu. */
+html:has([popover]:popover-open) {
+  overflow: hidden;
+}
+
+/* Two content columns that line up with `wrap`, with margins a child can bleed into. */
+@utility bleed-grid {
+  display: grid;
+  grid-template-columns: var(--spacing-gutter) minmax(0, 1fr) var(--spacing-gutter);
+
+  @variant md {
+    grid-template-columns:
+      minmax(var(--spacing-gutter), 1fr)
+      repeat(2, minmax(0, calc(var(--container-site) / 2 - var(--spacing-gutter))))
+      minmax(var(--spacing-gutter), 1fr);
+  }
+}

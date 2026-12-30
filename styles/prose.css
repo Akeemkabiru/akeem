@@ -1,0 +1,120 @@
+/* Long-form content rendered from MDX. Figures may run wider than the text. */
+@layer components {
+  .prose {
+    > * + * {
+      margin-top: 1.25em;
+    }
+
+    > :is(p, ul, ol, h2, h3, blockquote, table) {
+      max-width: var(--container-prose);
+    }
+
+    > h2 {
+      margin-top: 2.6em;
+      font-size: var(--text-title);
+      line-height: var(--text-title--line-height);
+      letter-spacing: var(--text-title--letter-spacing);
+
+      &:first-child {
+        margin-top: 0;
+      }
+
+      + * {
+        margin-top: 0.8em;
+      }
+    }
+
+    > h3 {
+      margin-top: 2em;
+      font-size: var(--text-subtitle);
+      line-height: var(--text-subtitle--line-height);
+      letter-spacing: var(--text-subtitle--letter-spacing);
+    }
+
+    > figure {
+      margin-block: 3rem;
+    }
+
+    > :is(ul, ol) {
+      padding-inline-start: 1.25rem;
+
+      > li + li {
+        margin-top: 0.5em;
+      }
+
+      > li::marker {
+        color: var(--color-muted);
+        font-variant-numeric: normal;
+      }
+    }
+
+    > ul {
+      list-style: disc;
+    }
+
+    > ol {
+      list-style: decimal;
+    }
+
+    > blockquote {
+      padding-inline-start: 1.25rem;
+      border-inline-start: 1px solid var(--color-ink);
+      color: var(--color-muted);
+    }
+
+    strong {
+      font-weight: 600;
+    }
+
+    :not(pre) > code {
+      font-family: var(--font-geist-mono), ui-monospace, monospace;
+      font-size: 0.88em;
+      background: var(--color-sunk);
+      padding: 0.12em 0.35em;
+      border-radius: var(--radius-small);
+    }
+
+    > pre {
+      overflow-x: auto;
+      padding: 1.25rem;
+      background: var(--color-sunk) !important;
+      font-family: var(--font-geist-mono), ui-monospace, monospace;
+      font-size: var(--text-caption);
+      line-height: 1.7;
+      border-radius: var(--radius-small);
+    }
+
+    math {
+      font-family: "STIX Two Math", "Cambria Math", math;
+    }
+
+    math[display="block"] {
+      /* Plain `block` would switch off the browser's maths layout. */
+      display: block math;
+      width: fit-content;
+      max-width: 100%;
+      overflow-x: auto;
+      padding-block: 0.5em;
+      margin-block: 1.25rem;
+      font-size: 1.2em;
+    }
+
+    > table {
+      width: 100%;
+      font-size: var(--text-small);
+      border-collapse: collapse;
+
+      :is(th, td) {
+        padding: 0.6rem 1rem 0.6rem 0;
+        border-bottom: 1px solid var(--color-rule);
+        text-align: start;
+        vertical-align: top;
+      }
+
+      th {
+        font-weight: 600;
+        border-color: var(--color-ink);
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+export const metadata = {
+  draft: true,
+  title: "How this site is built",
+  description:
+    "Two typefaces, one accent colour, static pages, and a content system that checks its own metadata.",
+  category: "engineering",
+};
+
+<AuthorNote>DRAFT. This page contains unverified content and isn’t approved for publication. See CONTENT_VERIFICATION.md.</AuthorNote>
+
+<AuthorNote>B1, B6: confirm this describes your part accurately, then remove `draft` and add the real `published` date.</AuthorNote>
+
+I set the direction and requirements for this site and reviewed the result. Claude, an AI coding assistant, wrote the code and proposed many of the design and architecture decisions described here.
+
+This site has to introduce a software engineer today and leave room for a computational scientist later. Most of its decisions come from that one requirement.
+
+## Two voices, one page
+
+Software is set in Schibsted Grotesk, a typeface made for a news publisher. Science is set in STIX Two, which was drawn for scientific journals. A section declares which voice it’s in, and its headings follow:
+
+```css
+[data-voice="science"] {
+  --heading-family: var(--font-stix), "Times New Roman", serif;
+  --heading-weight: 400;
+}
+```
+
+Everything else is shared: one grid, one set of neutrals and one accent colour. The accent is the red chemists use for oxygen in molecular models.
+
+## Colours that know both themes
+
+Each colour is defined once, with its light and dark values side by side:
+
+```css
+--color-paper: light-dark(#f4f6f6, #0e1213);
+--color-ink: light-dark(#12181a, #e6ebeb);
+```
+
+Keeping both values on one line makes it hard to update one theme and forget the other.
+
+## Content that is checked
+
+Case studies, articles and experiments are MDX files. Each exports a block of metadata, and a schema checks it when the site is built. A missing title or a malformed date stops the build and names the file.
+
+Facts waiting for confirmation can carry a note that shows during development and never on the published page. Drafts are left out of the published site altogether.
+
+That wasn’t enough by itself. An early version stated things nobody had confirmed, without a note. A separate review then listed the site’s claims so each could be confirmed, corrected or held back.
+
+## Mostly HTML
+
+Every page is generated ahead of time. Beyond the framework itself, which also handles moving between pages, JavaScript is kept for the interactive parts: the simulation, the energy curve, the menu, the theme switch, the current-page highlight and a button that copies an email address.
+
+Page transitions use the browser’s own View Transitions. The menu is a native popover, so the Escape key works without any code. Equations are MathML, which browsers can now draw without help.
+
+The homepage simulation is the one extravagance, and it stops when you scroll past it.

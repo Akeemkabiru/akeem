@@ -1,0 +1,72 @@
+export const metadata = {
+  draft: true,
+  title: "A crystal in the browser",
+  description:
+    "The homepage runs a small molecular dynamics simulation. Here is the model behind it, how it works, and what it can’t tell you.",
+  category: "computational-science",
+  noteType: "explanation",
+};
+
+<AuthorNote>DRAFT. This page contains unverified content and isn’t approved for publication. See CONTENT_VERIFICATION.md.</AuthorNote>
+
+<AuthorNote>A1: unpublished until you’ve reviewed it and can explain the science. Remove `draft` and add a `published` date when you approve it.</AuthorNote>
+
+_This note and the simulation were made with Claude, an AI coding assistant, as part of building this site._
+
+The moving field at the top of this site’s homepage isn’t an animation. Nobody decided where the particles go. Each one follows from the forces on it, plus a little friction and random jostling that sets the temperature, worked out several times per frame while you watch.
+
+It’s a teaching-sized example of molecular dynamics, the method used to study how proteins flex and how liquids flow. This note explains what it does.
+
+## One rule for every pair
+
+Every pair of particles obeys the same rule, the Lennard-Jones potential:
+
+$$
+U(r) = 4\varepsilon \left[ \left(\frac{\sigma}{r}\right)^{12} - \left(\frac{\sigma}{r}\right)^{6} \right]
+$$
+
+Here $r$ is the distance between two particles, $\sigma$ sets their size and $\varepsilon$ sets how strongly they attract. The twelfth-power term pushes them apart when they get too close. The sixth-power term pulls them together from further away.
+
+The two balance at $r = 2^{1/6}\sigma$, about 1.12σ. Move the pair below to see what happens on either side of that point.
+
+<Figure caption="The Lennard-Jones potential. The energy is lowest where the pair is in balance.">
+  <PotentialExplorer />
+</Figure>
+
+It’s a good description of simple atoms such as argon. It knows nothing about charge, bonds or the shape of a molecule.
+
+## From forces to motion
+
+The slope of that curve is a force, and a force changes a velocity. The simulation repeats a short loop:
+
+1. Add up the forces on every particle from its neighbours.
+2. Use them to nudge each velocity, apply the friction and random kicks described below, then move each particle a very small step.
+3. Work out the forces again in the new positions, and finish updating the velocities.
+
+This is the velocity Verlet method with a thermostat added. The step has to be small. If it’s too long, two particles can land almost on top of each other, and the repulsion throws them across the box.
+
+Checking every pair would be wasteful, because the force has almost vanished by 2.5σ. The field is divided into cells at least that wide, and each particle only looks at its own cell and the ones around it.
+
+## Why one side melts
+
+Temperature, in a simulation, is a statement about how fast things are moving. A Langevin thermostat controls it by giving every particle a little friction and a little random kicking, balanced so that the average kinetic energy matches a chosen temperature.
+
+On the homepage that temperature depends on position. One end is cold enough for the particles to stay locked in a triangular lattice, which is the tightest way to pack discs on a flat surface. The other end is hot enough to break the lattice up. The slider moves the line between them.
+
+One particle is marked in red and leaves a trail. In the fluid, its path is a random walk. Turn the temperature down far enough and it’s caught by the crystal, where all it can do is shiver.
+
+## What it can’t tell you
+
+This is a demonstration, not a piece of research, and it’s worth being exact about the difference:
+
+- It has two dimensions. Real matter has three, and melting works differently in each.
+- It has a few hundred to a few thousand particles, depending on your screen. Research simulations often use many thousands, or millions.
+- The temperature gradient is imposed for the sake of the picture, so the system is never in equilibrium.
+- Nothing is measured. There are no averages, no error bars and no comparison with experiment.
+
+## Standard textbooks
+
+These cover the methods above. They’re listed for reference, not as a personal recommendation.
+
+- D. Frenkel and B. Smit, _Understanding Molecular Simulation_, Academic Press.
+- M. P. Allen and D. J. Tildesley, _Computer Simulation of Liquids_, Oxford University Press.
